@@ -1,0 +1,116 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nHi! I'm your Q&A assistant. Ask me anything! 😊\n\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -16,
+        144
+      ],
+      "id": "9ff262b0-c396-489f-9272-46b400fe8e9e",
+      "name": "When chat message received",
+      "webhookId": "8f19eaf6-96fb-488e-a267-830a081c9084"
+    },
+    {
+      "parameters": {
+        "options": {
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        144,
+        144
+      ],
+      "id": "9275575c-c1d1-450b-98dc-60a9df21c8b2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        352
+      ],
+      "id": "18be4120-c554-4b15-b268-9a27e4432ca9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        64,
+        304
+      ],
+      "id": "edda1930-3eef-495e-ba63-81d4055e76b6",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "C5AzroPpow6mPcf6",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d4d63ad0-599e-4e35-a5c3-2ee503c2bfab",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4a58f2b7d255897656d180c1476e8bca25a507c0d2d407fcd53a0886f5d488fa"
+  },
+  "id": "BmRCFERnECXHd3xb",
+  "tags": []
+}
